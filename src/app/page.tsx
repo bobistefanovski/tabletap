@@ -6,7 +6,7 @@ export default function HomePage() {
   return (
     <main>
       <h1>TableTap</h1>
-      <p>Scan the code on your table, choose your food and order from your phone. No waiting, no paper menus.</p>
+      <p>Explore our menu and enjoy a simple, convenient ordering experience.</p>
       <SampleMenu />
       <HealthStatus />
     </main>
