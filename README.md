@@ -69,6 +69,7 @@ Open <http://localhost:3000>. That's it. Next time you only need the last comman
 | Playwright | Tests that use the app in a real browser | [playwright.dev](https://playwright.dev) |
 | Neon Postgres | The database (planned, not connected yet) | [neon.com/docs](https://neon.com/docs) |
 | Vercel | Hosting, and a preview link for every pull request | [vercel.com/docs](https://vercel.com/docs) |
+| Husky | Running our checks when you commit and push | [typicode.github.io/husky](https://typicode.github.io/husky/) |
 | Yarn | Installing packages and running scripts | [yarnpkg.com](https://yarnpkg.com) |
 
 ## Prerequisites
@@ -266,6 +267,7 @@ tabletap/
 │   ├── workflows/ci.yml        # The checks that run on every pull request
 │   ├── CODEOWNERS              # Who must review which files
 │   └── pull_request_template.md
+├── .husky/                     # Checks that git runs when you commit and push
 ├── .vscode/                    # VS Code settings and recommended extensions
 ├── .yarn/releases/             # The Yarn version of this project
 ├── e2e/                        # Playwright tests
@@ -344,6 +346,21 @@ The app checks the variables when it starts, in [`src/env.ts`](./src/env.ts), an
 
 Nobody pushes to `main`. Every change goes through a pull request (PR).
 
+### How we name things
+
+Branches, commits and PR titles all start with a type, so everybody can see at a glance what a change is about. There are only four:
+
+| Type | Use it for |
+| --- | --- |
+| `feat` | Something new |
+| `fix` | A bug |
+| `docs` | The README and other text |
+| `chore` | Setup, packages and settings |
+
+After the type, say what the change does, in a few words. Branches use a slash (`feat/menu-page`), commits and PR titles use a colon and a space (`feat: add the menu page`). This is a short version of [Conventional Commits](https://www.conventionalcommits.org), which many teams use.
+
+Git checks your commit messages for you. If one doesn't follow the convention, the commit stops and you see an example.
+
 ### 1. Start from the newest `main`
 
 ```bash
@@ -370,17 +387,25 @@ git switch -c fix/wrong-price
 
 ### 3. Commit your work
 
-Make small commits with a message that says what changed.
+Make small commits. Start the message with the type:
 
 ```bash
 git add .
 ```
 
 ```bash
-git commit -m "Add the menu page"
+git commit -m "feat: add the menu page"
+```
+
+For a bug:
+
+```bash
+git commit -m "fix: show the right price"
 ```
 
 ### 4. Check it and push
+
+Git runs this check on every push too, but it's quicker to find a problem before you push:
 
 ```bash
 yarn check
@@ -395,6 +420,8 @@ git push -u origin HEAD
 ### 5. Open a pull request early
 
 Don't wait until it's perfect. Open it on GitHub as a **draft** while you're still working, so the others can see it and help. Mark it as ready when you want a review.
+
+Give the PR a title like a commit message, for example `feat: add the menu page`. All your commits become one when the PR is merged, and the title is what the others will see in the history.
 
 ### 6. Get it merged
 
@@ -454,6 +481,27 @@ corepack enable
 ### Corepack asks to download Yarn
 
 A question like "Corepack is about to download yarn. Do you want to continue?" is normal the first time. Type `Y` and press Enter.
+
+### My commit or push was stopped
+
+Read the message above the error. It's almost always one of these:
+
+- **The commit message** doesn't start with `feat: `, `fix: `, `docs: ` or `chore: `. Commit again with a better message.
+- **`yarn check` found a problem**, so the push stopped. This fixes the formatting, and some of the mistakes:
+
+```bash
+yarn format
+```
+
+Then commit the changes and push again.
+
+### "node: command not found" when I commit from VS Code
+
+VS Code doesn't know about nvm when you open it from the Dock or the Start menu. Close it completely, then open the project from the terminal:
+
+```bash
+code .
+```
 
 ### Port 3000 is already in use
 

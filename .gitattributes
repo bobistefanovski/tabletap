@@ -1,0 +1,3 @@
+# Use the same line endings (LF) on every computer. Without this, Git on Windows can change them,
+# and then Biome and the hooks in .husky fail.
+* text=auto eol=lf

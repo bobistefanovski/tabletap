@@ -868,6 +868,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"husky@npm:9.1.7":
+  version: 9.1.7
+  resolution: "husky@npm:9.1.7"
+  bin:
+    husky: bin.js
+  checksum: 10c0/35bb110a71086c48906aa7cd3ed4913fb913823715359d65e32e0b964cb1e255593b0ae8014a5005c66a68e6fa66c38dcfa8056dbbdfb8b0187c0ffe7ee3a58f
+  languageName: node
+  linkType: hard
+
 "immer@npm:^11.2.14":
   version: 11.2.26
   resolution: "immer@npm:11.2.26"
@@ -1290,6 +1299,7 @@ __metadata:
     "@types/node": "npm:24.19.5"
     "@types/react": "npm:19.3.4"
     "@types/react-dom": "npm:19.3.0"
+    husky: "npm:9.1.7"
     next: "npm:16.5.3"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"

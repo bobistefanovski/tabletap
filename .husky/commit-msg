@@ -1,0 +1,2 @@
+# Git runs this on every commit. It stops the commit when the message does not follow our convention.
+node scripts/check-commit-message.mjs "$1"

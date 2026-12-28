@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
     "check": "yarn lint && yarn typecheck",
-    "install-extensions": "node scripts/install-extensions.mjs"
+    "install-extensions": "node scripts/install-extensions.mjs",
+    "postinstall": "husky"
   },
   "dependencies": {
     "@reduxjs/toolkit": "2.16.0",
@@ -28,6 +29,7 @@
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "husky": "9.1.7",
     "sass": "1.109.0",
     "typescript": "6.0.3"
   },

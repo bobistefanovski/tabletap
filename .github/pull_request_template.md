@@ -1,3 +1,8 @@
+<!--
+Title: start with feat, fix, docs or chore, then a colon and a space. For example:
+feat: add the menu page
+-->
+
 ## What changed
 
 <!-- One or two sentences. What does this pull request do? -->
@@ -18,6 +23,7 @@
 
 ## Checklist
 
+- [ ] The title starts with `feat: `, `fix: `, `docs: ` or `chore: `
 - [ ] `yarn check` passes on my computer
 - [ ] There are no secrets (passwords, keys, connection strings) in the code
 - [ ] This pull request is small and does one thing
