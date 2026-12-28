@@ -1,0 +1,50 @@
+# CI (continuous integration): GitHub runs these checks on every pull request and on every push to main.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+# The jobs only need to read the code.
+permissions:
+  contents: read
+
+# When you push again to the same pull request, stop the older run.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Lint, types and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: corepack enable
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+      # --immutable fails when yarn.lock does not match package.json.
+      - run: yarn install --immutable
+      # Next.js generates some types that `yarn dev` creates on your computer. CI has to create them first.
+      - run: yarn next typegen
+      - run: yarn check
+      - run: yarn build
+
+  e2e:
+    name: Browser tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: corepack enable
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+      - run: yarn install --immutable
+      - run: yarn playwright install --with-deps chromium
+      - run: yarn test:e2e

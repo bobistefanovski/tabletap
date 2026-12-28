@@ -1,0 +1,38 @@
+{
+  "name": "tabletap",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Restaurant menus with QR code ordering and a live kitchen screen.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "check": "yarn lint && yarn typecheck",
+    "install-extensions": "node scripts/install-extensions.mjs"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "2.16.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-redux": "9.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "sass": "1.109.0",
+    "typescript": "6.0.3"
+  },
+  "packageManager": "yarn@4.19.0",
+  "engines": {
+    "node": ">=24.22.3 <25"
+  }
+}

@@ -1,0 +1,29 @@
+// Styles for the whole app. Keep this file small: colours, fonts and basic resets only.
+// The styles of a component belong in its own `ComponentName.module.scss` file.
+
+:root {
+  --color-background: #ffffff;
+  --color-text: #1c1c1e;
+  --color-muted: #5f6368;
+  --color-border: #dadce0;
+  --color-success: #137333;
+  --color-error: #c5221f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
