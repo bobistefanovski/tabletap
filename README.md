@@ -563,3 +563,7 @@ More, by topic:
 - [Playwright with Next.js](https://nextjs.org/docs/app/guides/testing/playwright): writing browser tests
 - [GitHub Skills](https://learn.github.com/skills): practise branches and pull requests
 - [Vercel Foundations](https://vercel.com/academy/vercel-foundations): how hosting and previews work
+
+
+## Team 
+- Stefan Joseski
