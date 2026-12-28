@@ -2,11 +2,11 @@
 
 TableTap helps restaurants take orders without paper menus. Restaurant owners build a menu and invite their staff, guests scan the QR code on their table and order from their phone, and the kitchen follows the orders on a live screen.
 
-This is a student project from a mentorship program at FIKT Bitola. You do not need any experience with these tools to start: this guide explains every step.
+We're building this in a student mentorship program at FIKT Bitola. Never used any of these tools before? That's fine, you'll learn them as you go. This guide walks you through everything.
 
-## ⚡ Quick start
+## Quick start
 
-You need [Git](https://git-scm.com/downloads/) and [nvm](https://github.com/nvm-sh/nvm) first. New to this, or on Windows? Follow [Getting started](#-getting-started) instead, which explains every step.
+You need [Git](https://git-scm.com/downloads/) and [nvm](https://github.com/nvm-sh/nvm) first. If this is all new to you, or you're on Windows, use [Getting started](#getting-started) instead. It's the same thing, but with explanations.
 
 **1. Clone the project and open its folder.**
 
@@ -38,24 +38,24 @@ yarn install
 yarn dev
 ```
 
-Open <http://localhost:3000>. Next time, you only need the last command.
+Open <http://localhost:3000>. That's it. Next time you only need the last command.
 
-## 📖 Contents
+## Contents
 
-- [⚡ Quick start](#-quick-start)
-- [🧰 Tech stack](#-tech-stack)
-- [✅ Prerequisites](#-prerequisites)
-- [🚀 Getting started](#-getting-started)
-- [📜 Scripts](#-scripts)
-- [📁 Project structure](#-project-structure)
-- [🔄 How the app works](#-how-the-app-works)
-- [🔑 Environment variables](#-environment-variables)
-- [🤝 Team workflow](#-team-workflow)
-- [📏 Code conventions](#-code-conventions)
-- [🆘 Troubleshooting](#-troubleshooting)
-- [📚 Learning resources](#-learning-resources)
+- [Quick start](#quick-start)
+- [Tech stack](#tech-stack)
+- [Prerequisites](#prerequisites)
+- [Getting started](#getting-started)
+- [Scripts](#scripts)
+- [Project structure](#project-structure)
+- [How the app works](#how-the-app-works)
+- [Environment variables](#environment-variables)
+- [Team workflow](#team-workflow)
+- [Code conventions](#code-conventions)
+- [Troubleshooting](#troubleshooting)
+- [Learning resources](#learning-resources)
 
-## 🧰 Tech stack
+## Tech stack
 
 | Technology | What we use it for | Docs |
 | --- | --- | --- |
@@ -71,9 +71,9 @@ Open <http://localhost:3000>. Next time, you only need the last command.
 | Vercel | Hosting, and a preview link for every pull request | [vercel.com/docs](https://vercel.com/docs) |
 | Yarn | Installing packages and running scripts | [yarnpkg.com](https://yarnpkg.com) |
 
-## ✅ Prerequisites
+## Prerequisites
 
-You install these once on your computer.
+You only have to install these once.
 
 ### Git
 
@@ -84,15 +84,15 @@ Download it from [git-scm.com](https://git-scm.com/downloads/).
 Node.js runs JavaScript outside the browser. We install it with **nvm**, a tool that lets you have several Node versions and switch between them. The exact version for this project is in the [`.nvmrc`](./.nvmrc) file.
 
 - **macOS and Linux**: install [nvm](https://github.com/nvm-sh/nvm). It reads `.nvmrc` for you.
-- **Windows**: install [nvm-windows](https://github.com/nvm-windows/nvm). It does not read `.nvmrc`, so you type the version yourself.
+- **Windows**: install [nvm-windows](https://github.com/nvm-windows/nvm). It doesn't read `.nvmrc`, so you type the version yourself.
 
-You run the nvm commands in [Getting started](#-getting-started), when you have the project on your computer.
+Don't run any nvm commands yet. We'll do that in [Getting started](#getting-started), once you have the project.
 
 ### Yarn
 
-**Do not install Yarn yourself**, not with npm and not with an installer. Node 24 comes with **Corepack**, a small tool that runs the right Yarn version for each project. This project already contains its own Yarn, in `.yarn/releases`, so everybody uses exactly the same version. You only turn Corepack on, which is a step in Getting started.
+**Don't install Yarn yourself**, not with npm and not with an installer. Node 24 comes with **Corepack**, a small tool that picks the right Yarn version for each project. Ours is already in the repo, in `.yarn/releases`, so we all use exactly the same one. You just have to turn Corepack on, and there's a step for that below.
 
-## 🚀 Getting started
+## Getting started
 
 ### 1. Clone the project
 
@@ -142,7 +142,7 @@ corepack enable
 yarn install
 ```
 
-A warning that `@parcel/watcher` "lists build scripts" is expected. We block install scripts on purpose, and the package works without its script.
+You'll see a warning that `@parcel/watcher` "lists build scripts". You can ignore it. We block install scripts on purpose, and the package works fine without its own.
 
 ### 6. Create your environment file
 
@@ -158,7 +158,7 @@ cp .env.example .env.local
 yarn dev
 ```
 
-Open <http://localhost:3000>. You should see the app name, some sample content and, at the bottom, "Server status: ok". The page updates by itself when you save a file. Press `Ctrl + C` in the terminal to stop the app.
+Open <http://localhost:3000>. You should see the app name, some sample content and, at the bottom, "Server status: ok". Try changing some text in `src/app/page.tsx` and save: the page updates by itself. To stop the app, press `Ctrl + C` in the terminal.
 
 ### 8. Set up VS Code
 
@@ -178,7 +178,7 @@ yarn install-extensions
 | Playwright Test | Runs the browser tests from the editor |
 | GitHub Pull Requests | Opens and reviews pull requests without leaving VS Code |
 
-## 📜 Scripts
+## Scripts
 
 All scripts are in [`package.json`](./package.json). Run them in the project folder.
 
@@ -258,7 +258,7 @@ Install the recommended VS Code extensions:
 yarn install-extensions
 ```
 
-## 📁 Project structure
+## Project structure
 
 ```text
 tabletap/
@@ -296,9 +296,9 @@ tabletap/
 
 In an import, `@/` means the `src` folder: `@/store/api` is `src/store/api.ts`.
 
-## 🔄 How the app works
+## How the app works
 
-Every feature follows the same path, from the screen to the database and back:
+Once you get this part, the rest of the code will make sense. Every feature follows the same path, from the screen to the database and back:
 
 ```text
 Component  →  RTK Query hook  →  Route Handler  →  Database
@@ -314,7 +314,7 @@ The browser never talks to the database directly, because everything in the brow
 
 The content on the home page is invented placeholder data from [`src/data/sampleMenu.ts`](./src/data/sampleMenu.ts). Replace it when you have real data.
 
-The project has one small working example, without the database step. Read these files in this order:
+There's one small working example in the project, without the database step. The best way to understand it is to open these files in this order:
 
 1. [`src/components/HealthStatus/HealthStatus.tsx`](./src/components/HealthStatus/HealthStatus.tsx): the component, with its loading and error states
 2. [`src/store/api.ts`](./src/store/api.ts): the `getHealth` endpoint, which creates the `useGetHealthQuery` hook
@@ -322,11 +322,11 @@ The project has one small working example, without the database step. Read these
 
 While the app is running, you can also open <http://localhost:3000/api/health> to see the answer of the Route Handler.
 
-## 🔑 Environment variables
+## Environment variables
 
 Environment variables are settings that live outside the code, such as passwords. Your own values go in `.env.local`, which git ignores. Restart the app after you change them.
 
-If you do not have a `.env.local` file yet, create it from the example:
+If you don't have a `.env.local` file yet, create it from the example:
 
 ```bash
 cp .env.example .env.local
@@ -338,9 +338,9 @@ cp .env.example .env.local
 
 The app checks the variables when it starts, in [`src/env.ts`](./src/env.ts), and stops with a clear message if one is wrong. When you add a variable, add it in `src/env.ts`, in `.env.example` and in this table.
 
-**Never commit a real password or key.** This repository is public. If it happens, tell a mentor immediately: the key must be replaced, because deleting it from the code does not remove it from the git history.
+**Never commit a real password or key.** This repository is public, so anybody can read it. If it happens anyway, tell a mentor right away. The key has to be replaced, because deleting it from the code doesn't remove it from the git history.
 
-## 🤝 Team workflow
+## Team workflow
 
 Nobody pushes to `main`. Every change goes through a pull request (PR).
 
@@ -386,7 +386,7 @@ git commit -m "Add the menu page"
 yarn check
 ```
 
-This pushes the branch you are on, so you do not have to type its name:
+This pushes the branch you're on, so you don't have to type its name:
 
 ```bash
 git push -u origin HEAD
@@ -394,38 +394,42 @@ git push -u origin HEAD
 
 ### 5. Open a pull request early
 
-Open it on GitHub as a **draft** while you are still working, so others can see it and help. Mark it as ready when you want a review.
+Don't wait until it's perfect. Open it on GitHub as a **draft** while you're still working, so the others can see it and help. Mark it as ready when you want a review.
 
 ### 6. Get it merged
 
 - **CI must pass.** GitHub checks the code, builds the app and runs the browser tests.
-- **Open the Vercel preview link** that appears in the PR. It is your version of the app, online. Test your change there.
+- **Open the Vercel preview link** that appears in the PR. It's your version of the app, online. Test your change there.
 - **A teammate reviews it.** For important files, which are listed in `.github/CODEOWNERS`, a mentor reviews it too.
 - **The author merges it** with **Squash and merge**, which turns all the commits of the PR into one.
 
 ### If production breaks
 
-Do not try to fix it in a hurry. Open the merged PR on GitHub, click **Revert** and merge the new PR it creates. The app works again, and you have time to find the problem.
+It happens to everybody, so don't panic and don't rush a fix. Open the merged PR on GitHub, click **Revert** and merge the new PR it creates. The app works again, and you can look for the problem in peace.
 
-## 📏 Code conventions
+## Code conventions
+
+A few rules we all follow, so it's easy to read each other's code.
 
 - **Style with SCSS Modules only.** Each component has its own `ComponentName.module.scss`. No inline styles and no other CSS library.
 - **Use the database only in Route Handlers**, the `route.ts` files in `src/app/api`.
-- **Call Route Handlers only through RTK Query.** Add an endpoint in `src/store/api.ts` and use its hook. Do not use `fetch` in components.
-- **No optimistic updates.** Do not show a change before the server has confirmed it. Wait for the answer, then let RTK Query fetch the data again with tags (`providesTags` and `invalidatesTags`).
-- **Check everything in every Route Handler.** Validate the input with Zod, and check that this user is allowed to do this. Hiding a button is not protection, because anybody can send a request.
+- **Call Route Handlers only through RTK Query.** Add an endpoint in `src/store/api.ts` and use its hook. Don't use `fetch` in components.
+- **No optimistic updates.** Don't show a change before the server has confirmed it. Wait for the answer, then let RTK Query fetch the data again with tags (`providesTags` and `invalidatesTags`).
+- **Check everything in every Route Handler.** Validate the input with Zod, and check that this user is allowed to do this. Hiding a button isn't protection, because anybody can send a request.
 
-## 🆘 Troubleshooting
+## Troubleshooting
+
+Stuck? Look here first. If your problem isn't on the list, ask a teammate or a mentor. Everybody gets stuck, so don't lose a whole evening on it.
 
 ### Wrong Node version
 
-Check which version you are using. It should start with `v24`.
+Check which version you're using. It should start with `v24`.
 
 ```bash
 node --version
 ```
 
-If it does not, switch to the right version in the project folder. On macOS and Linux:
+If it doesn't, switch to the right version in the project folder. On macOS and Linux:
 
 ```bash
 nvm use
@@ -437,11 +441,11 @@ On Windows:
 nvm use 24.24.0
 ```
 
-If nvm says the version is not installed, go back to [step 3 of Getting started](#3-install-and-use-the-right-node-version).
+If nvm says the version isn't installed, go back to [step 3 of Getting started](#3-install-and-use-the-right-node-version).
 
 ### `yarn: command not found`
 
-Corepack is not turned on for this Node version. On Windows, use an administrator terminal.
+Corepack isn't turned on for this Node version. On Windows, use an administrator terminal.
 
 ```bash
 corepack enable
@@ -461,7 +465,7 @@ yarn dev --port 3001
 
 ### CI fails, but it works on my computer
 
-The usual reason is that `package.json` and `yarn.lock` do not match. This command does the same check as CI:
+The usual reason is that `package.json` and `yarn.lock` don't match. This command does the same check as CI:
 
 ```bash
 yarn install --immutable
@@ -495,13 +499,13 @@ A value in `.env.local` is wrong. The message says which one. Compare your file 
 cp .env.example .env.local
 ```
 
-## 📚 Learning resources
+## Learning resources
 
-Start with the first three, in this order. Use the others when you need them.
+You don't have to finish all of this before you write any code. Start with the first three, in this order, and come back for the rest when you need it.
 
 1. [React: Learn](https://react.dev/learn): components, props and state
 2. [Beginner's TypeScript](https://www.totaltypescript.com/tutorials/beginners-typescript) from Total TypeScript: short exercises
-3. [Next.js Learn: dashboard app](https://nextjs.org/learn/dashboard-app): build a full app step by step. It uses Tailwind and reads the database directly from pages. In this project we use SCSS Modules and the path from [How the app works](#-how-the-app-works)
+3. [Next.js Learn: dashboard app](https://nextjs.org/learn/dashboard-app): build a full app step by step. It uses Tailwind and reads the database directly from pages. In this project we use SCSS Modules and the path from [How the app works](#how-the-app-works)
 
 More, by topic:
 
