@@ -1,11 +1,11 @@
 # GitHub asks the owners below for a review when a pull request changes one of these paths.
 # Docs: https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
 #
-# TODO for mentors: replace @ORG/mentors with the real GitHub organization and team.
+# To add another mentor, write their GitHub username after the first one on each line, with a space between them.
 
-/.github/ @ORG/mentors
-/vercel.json @ORG/mentors
-/next.config.ts @ORG/mentors
-/src/env.ts @ORG/mentors
+/.github/ @bobistefanovski
+/vercel.json @bobistefanovski
+/next.config.ts @bobistefanovski
+/src/env.ts @bobistefanovski
 
 # Later, when the project has them, add the database schema and migrations, and the auth (login) files.
