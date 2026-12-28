@@ -566,4 +566,4 @@ More, by topic:
 
 
 ## Team 
-- Stefan Joseski
+- Stefan Josheski
